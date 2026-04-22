@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block header %}
+<div class="hero-wrap hero-bread" style="background-image: url({% static 'images/bg_1.jpg' %});">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="{% url 'shop:Category' %}">Home</a></span> <span>Order Summary</span></p>
+            <h1 class="mb-0 bread">Order Summary</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+
+{% block content %}
+
+<div class="container w-50 p-5 mt-5 text-center">
+    <h3>Order Summary</h3><br>
+    {% for i in order %}
+    Order id:{{i.order_id}}<br>
+    Amount :{{i.amount}}<br>
+    Ordered Date :{{i.ordered_date}}<br>
+    {% for j in i.items.all %}
+    Product : {{j.product.name}}<br>
+        <img src="{{j.product.image.url}}" height="150px" width="160px" ><br>
+    Quantity : {{j.quantity}}<br>
+    {% endfor %}
+    {% endfor %}
+</div>
+
+{% endblock %}
